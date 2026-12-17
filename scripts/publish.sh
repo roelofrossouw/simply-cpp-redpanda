@@ -70,7 +70,7 @@ fi
 
 pushd /var/www/build/repo >/dev/null
 export GNUPGHOME=/var/www/build/signing
-# noble deprecated 2026-12-17 (Roelof): resolute only by default; SC_DISTS="noble resolute" publishes there on demand.
+# resolute only: noble was deprecated and its distribution removed from the repository (Roelof, 2026-12-17).
 for dist in ${SC_DISTS:-resolute}; do
     for name in "${packages[@]}"; do
         if reprepro list "$dist" | grep -q "^$dist|main|amd64: $name $package_version\$"; then
