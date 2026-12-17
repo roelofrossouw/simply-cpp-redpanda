@@ -4,7 +4,7 @@
 # redpanda-tuner) from Redpanda's apt repository, checks each against SHA256.txt and republishes
 # them UNMODIFIED into the apt repo for every distribution. The packages bring their own libraries
 # and loader (/opt/redpanda/lib), so the same .debs serve noble and resolute alike - run this on any
-# one build server (deploy.sh defaults to build-noble).
+# one build server (deploy.sh defaults to build-resolute).
 #
 # Run this in the directory deploy.sh synced it to (/var/www/build/sc-redpanda).
 # SC_NO_PUBLISH=1 stops after the download and checks, before reprepro (a dry run).
@@ -70,7 +70,8 @@ fi
 
 pushd /var/www/build/repo >/dev/null
 export GNUPGHOME=/var/www/build/signing
-for dist in ${SC_DISTS:-noble resolute}; do
+# noble deprecated 2026-12-17 (Roelof): resolute only by default; SC_DISTS="noble resolute" publishes there on demand.
+for dist in ${SC_DISTS:-resolute}; do
     for name in "${packages[@]}"; do
         if reprepro list "$dist" | grep -q "^$dist|main|amd64: $name $package_version\$"; then
             echo "$dist: $name $package_version already published"
